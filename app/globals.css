@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+  }
+  * { box-sizing: border-box; }
+  body { @apply text-gray-900 antialiased; }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-indigo-600 text-white px-4 py-2 rounded-lg font-medium
+           hover:bg-indigo-700 transition-colors;
+  }
+  .btn-secondary {
+    @apply bg-gray-100 text-gray-900 px-4 py-2 rounded-lg font-medium
+           hover:bg-gray-200 transition-colors;
+  }
+  .card {
+    @apply bg-white rounded-xl border border-gray-200 shadow-sm
+           hover:shadow-md transition-shadow;
+  }
+  .tag {
+    @apply text-xs px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-600;
+  }
+  .difficulty-beginner  { @apply bg-green-100 text-green-700; }
+  .difficulty-intermediate { @apply bg-yellow-100 text-yellow-700; }
+  .difficulty-advanced { @apply bg-red-100 text-red-700; }
+}

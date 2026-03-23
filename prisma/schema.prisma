@@ -1,0 +1,59 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String     @id @default(cuid())
+  email        String     @unique
+  passwordHash String
+  name         String?
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  favorites    Favorite[]
+}
+
+model Course {
+  id             String     @id @default(cuid())
+  title          String
+  titleZh        String?
+  platform       String     // coursera | edx | bilibili | youtube | khan
+  url            String
+  difficulty     String     // beginner | intermediate | advanced
+  durationHours  Float
+  rating         Float      @default(0)
+  enrollCount    Int        @default(0)
+  description    String
+  hasSubtitle    Boolean    @default(false)
+  isFree         Boolean    @default(false)
+  tags           String[]
+  thumbnail      String
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+  favorites      Favorite[]
+}
+
+model Favorite {
+  id        String   @id @default(cuid())
+  userId    String
+  courseId  String
+  status    String   @default("planned") // planned | learning | completed
+  note      String?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course    Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  @@unique([userId, courseId])
+}
+
+model LearningPath {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  stages      Json     // Stage[]
+  totalHours  Float
+  createdAt   DateTime @default(now())
+}
